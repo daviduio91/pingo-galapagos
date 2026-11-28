@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PINGO: ¡Una aventura de otro nivel! · Videojuego de las Islas Galápagos</title>
+<meta name="description" content="Prototipo de videojuego 3D que promociona las Islas Galápagos: Pingo, un pingüino de Galápagos jugable, modelado en Blender y programado en Unreal Engine 5.">
+<meta property="og:title" content="PINGO: ¡Una aventura de otro nivel!">
+<meta property="og:description" content="Videojuego promocional de las Islas Galápagos hecho con Claude, Blender y Unreal Engine 5.">
+<meta property="og:image" content="img/pingo_heroe.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="saltar" href="#contenido">Ir al contenido</a>
+
+<header class="portada">
+  <img class="portada__img" src="img/pingo_heroe.jpg" alt="Pingo, un pingüino de Galápagos con gafas de aviador, bufanda roja y mochila, en una playa de arena junto a rocas volcánicas">
+  <div class="portada__texto">
+    <p class="portada__cliente">Videojuego promocional para el Ministerio de Turismo del Ecuador</p>
+    <h1>PINGO<span>¡Una aventura de otro nivel!</span></h1>
+    <p class="portada__lead">Un pingüino de Galápagos recorre una isla volcánica, nada entre canales, recoge conchas y aprende sobre la fauna del archipiélago. Prototipo jugable en Unreal Engine 5.</p>
+    <a class="boton" href="#video">Ver el video demostrativo</a>
+  </div>
+</header>
+
+<nav class="ruta" aria-label="Secciones del proyecto">
+  <ol>
+    <li><a href="#concepto">Concepto</a></li>
+    <li><a href="#personaje">Personaje</a></li>
+    <li><a href="#entorno">Entorno</a></li>
+    <li><a href="#proceso">Proceso</a></li>
+    <li><a href="#video">Video</a></li>
+    <li><a href="#mecanicas">Mecánicas</a></li>
+  </ol>
+  <p class="contador" aria-live="polite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c-4.6 0-8.4 3.5-8.9 8.1L12 21l8.9-9.9C20.4 6.5 16.6 3 12 3zm0 2.2 1.1 9.8-1.1 1.3-1.1-1.3L12 5.2zM6 10.2l4.1 6.1L5.5 11c.1-.3.3-.6.5-.8zm12 0c.2.2.4.5.5.8l-4.6 5.3 4.1-6.1z"/></svg><span id="conchas">Conchas 0/6</span></p>
+</nav>
+
+<main id="contenido">
+
+<section id="concepto" class="parada">
+  <div class="parada__cabecera"><span class="concha" aria-hidden="true">1</span><h2>Conceptualización del videojuego</h2></div>
+  <div class="columna">
+    <p>El encargo pedía un prototipo de videojuego 3D que promocione las Islas Galápagos con un personaje jugable inspirado en una especie del archipiélago. Elegimos el <strong>pingüino de Galápagos</strong>, el único pingüino que vive en la línea ecuatorial: pequeño, ágil en el agua y fácil de convertir en un héroe simpático.</p>
+  </div>
+  <div class="ficha">
+    <img src="img/pingo_retrato.jpg" alt="Retrato de Pingo guiñando un ojo, con sus gafas de aviador sobre la cabeza" loading="lazy">
+    <dl>
+      <div><dt>Nombre</dt><dd>Pingo</dd></div>
+      <div><dt>Especie</dt><dd>Pingüino de Galápagos (<i>Spheniscus mendiculus</i>)</dd></div>
+      <div><dt>Personalidad</dt><dd>Curioso, valiente y bromista; un explorador que quiere conocer cada rincón de su isla.</dd></div>
+      <div><dt>Equipo</dt><dd>Gafas de aviador, bufanda roja, mochila de explorador, mapa y un colgante de concha.</dd></div>
+      <div><dt>Habilidades</dt><dd>Correr, saltar, deslizarse sobre la panza (Belly Dash), girar y nadar.</dd></div>
+      <div><dt>Objetivo</dt><dd>Cruzar la isla de playa a volcán, recoger las 10 conchas escondidas y llegar a la estación de meta.</dd></div>
+    </dl>
+  </div>
+  <div class="columna">
+    <h3>Mecánicas planteadas</h3>
+    <ul class="lista">
+      <li><strong>Movimiento y exploración:</strong> recorrido libre en tercera persona por playas, lagunas, una meseta de lava y el volcán.</li>
+      <li><strong>Interacción:</strong> conchas coleccionables y carteles que cuentan datos sobre la fauna y los paisajes de Galápagos.</li>
+      <li><strong>Desafíos:</strong> saltos entre rocas de la laguna, un canal que solo se cruza nadando o con salto más Belly Dash, y la subida final a la meta.</li>
+    </ul>
+    <p>La dirección de arte se basó en la paleta del personaje: negro pizarra, crema, naranja del pico, rojo de la bufanda, marrón de la mochila, azul del mar y dorado de las conchas. Una regla fija: nada de paisajes polares; Pingo vive en el trópico.</p>
+  </div>
+</section>
+
+<div class="marea" aria-hidden="true"></div>
+
+<section id="personaje" class="parada">
+  <div class="parada__cabecera"><span class="concha" aria-hidden="true">2</span><h2>Diseño y renders del personaje 3D</h2></div>
+  <div class="columna">
+    <p>Pingo se modeló en Blender a partir de instrucciones escritas con Claude, en fases revisadas una a una: cuerpo base, accesorios, materiales y texturas, y finalmente el esqueleto y las poses. Cada fase se aprobó con hojas de giro (frente, perfil, espalda y tres cuartos) antes de pasar a la siguiente.</p>
+  </div>
+  <ol class="fases">
+    <li><figure><img src="img/fase_base.jpg" alt="Hoja de giro del modelo base de Pingo sin accesorios, en cuatro vistas" loading="lazy"><figcaption>Fase 1 · Cuerpo base</figcaption></figure></li>
+    <li><figure><img src="img/fase_accesorios.jpg" alt="Hoja de giro con gafas, bufanda, mochila y mapa añadidos" loading="lazy"><figcaption>Fase 2 · Accesorios</figcaption></figure></li>
+    <li><figure><img src="img/fase_texturas.jpg" alt="Hoja de giro con materiales y texturas finales" loading="lazy"><figcaption>Fase 3 · Materiales y texturas</figcaption></figure></li>
+    <li><figure><img src="img/fase_poses.jpg" alt="Hoja con cuatro poses del personaje ya con esqueleto" loading="lazy"><figcaption>Fase 4 · Esqueleto y poses</figcaption></figure></li>
+  </ol>
+  <div class="galeria galeria--tres">
+    <figure><img src="img/pingo_frente.jpg" alt="Pingo de frente" loading="lazy"><figcaption>Frente</figcaption></figure>
+    <figure><img src="img/pingo_perfil.jpg" alt="Pingo de perfil" loading="lazy"><figcaption>Perfil</figcaption></figure>
+    <figure><img src="img/pingo_espalda.jpg" alt="Pingo de espaldas, con la mochila y el mapa" loading="lazy"><figcaption>Espalda</figcaption></figure>
+  </div>
+  <figure class="ancha"><img src="img/pingo_animaciones.jpg" alt="Hoja con fotogramas clave de las animaciones de Pingo: reposo, correr, saltar, Belly Dash, nadar y giro" loading="lazy"><figcaption>Animaciones hechas en Blender y llevadas a Unreal: reposo, correr, saltar, caer, aterrizar, Belly Dash, giro y nado.</figcaption></figure>
+</section>
+
+<div class="marea" aria-hidden="true"></div>
+
+<section id="entorno" class="parada">
+  <div class="parada__cabecera"><span class="concha" aria-hidden="true">3</span><h2>Modelado y renders del entorno</h2></div>
+  <div class="columna">
+    <p>La isla es una mezcla de los paisajes de Galápagos: playas de arena clara, una laguna con flamencos, una meseta de lava negra, un canal de agua y un volcán con cráter. En el horizonte se ven seis islas con relieve propio, inspiradas en Isabela y Bartolomé.</p>
+  </div>
+  <figure class="ancha"><img src="img/isla_aerea.jpg" alt="Vista aérea de la isla con la laguna central, el sendero y la vegetación" loading="lazy"><figcaption>Vista aérea del nivel en Unreal Engine 5.</figcaption></figure>
+  <div class="galeria galeria--dos">
+    <figure><img src="img/escenario_blender.jpg" alt="Vistas del escenario en Blender: isla, laguna, meseta y volcán" loading="lazy"><figcaption>El escenario construido en Blender.</figcaption></figure>
+    <figure><img src="img/cangrejos.jpg" alt="Dos fotogramas de cangrejos rojos caminando de lado sobre la arena" loading="lazy"><figcaption>Cangrejos caminando: cada pata se mueve en cadera y rodilla.</figcaption></figure>
+  </div>
+  <figure class="ancha"><img src="img/isla_horizonte.jpg" alt="Islas del horizonte con volcanes, conos rojizos y vegetación" loading="lazy"><figcaption>Islas del horizonte con relieve, coladas de lava y zonas verdes.</figcaption></figure>
+  <div class="columna">
+    <h3>Flora y fauna</h3>
+    <p><strong>Flora:</strong> tunas (Opuntia) con flores y frutos, palo santo, scalesias, cactus candelabro, cactus de lava, manglares, arbustos de sal, pasto y alfombras de sesuvium rojo.</p>
+    <p><strong>Fauna:</strong> unos 430 animales de 20 modelos: lobos marinos con crías, iguanas marinas y terrestres, pingüinos, piqueros de patas azules y de Nazca, fragatas, pelícanos, flamencos, tortugas gigantes, pinzones de Darwin, gavilanes, cangrejos y tortugas marinas. Cada especie se modeló con su anatomía real (cuerpo, cuello, picos, aletas, plumas, escamas y escudos del caparazón) y tiene articulaciones animadas: aletean, giran la cabeza, mecen la cola o caminan.</p>
+  </div>
+  <div class="tira">
+    <img src="img/especies_a.jpg" alt="Lobos marinos, tortuga gigante, pelícano, flamencos e iguana terrestre modelados" loading="lazy">
+    <img src="img/especies_b.jpg" alt="Piqueros de patas azules y de Nazca, fragata, gavilán, pingüino e iguanas marinas modelados" loading="lazy">
+    <img src="img/especies_c.jpg" alt="Zayapa, pinzones, fragata y piquero en vuelo y tortuga verde modelados" loading="lazy">
+  </div>
+  <div class="galeria galeria--dos">
+    <figure><img src="img/laguna.jpg" alt="Laguna con rocas para saltar" loading="lazy"><figcaption>La laguna y sus rocas para saltar.</figcaption></figure>
+    <figure><img src="img/costa_fauna.jpg" alt="Costa con lobos marinos, iguanas y piqueros sobre la arena" loading="lazy"><figcaption>La costa, con lobos marinos, iguanas y piqueros.</figcaption></figure>
+  </div>
+</section>
+
+<div class="marea" aria-hidden="true"></div>
+
+<section id="proceso" class="parada">
+  <div class="parada__cabecera"><span class="concha" aria-hidden="true">4</span><h2>Proceso en Blender y Unreal Engine</h2></div>
+  <div class="columna">
+    <p>Todo el trabajo se dirigió con Claude: escribió los guiones de Python que generan los modelos en Blender, los exportó en FBX y los importó y configuró en Unreal Engine 5.7 con su API de Python. La lógica del juego se armó con Blueprints.</p>
+  </div>
+  <ol class="pasos">
+    <li><strong>Blender:</strong> modelado del personaje, esqueleto, ocho animaciones, isla, vegetación y fauna generadas por código, con colores pintados en los vértices.</li>
+    <li><strong>Exportación:</strong> FBX a escala de Unreal, una malla por grupo (isla, flora, decoración, fauna en tierra, aire y agua).</li>
+    <li><strong>Unreal Engine 5:</strong> importación, materiales, colisiones, luz tropical, niebla marina, agua y volumen para nadar.</li>
+    <li><strong>Jugabilidad:</strong> BP_Pingo (personaje), ABP_Pingo (animaciones), BP_Concha, BP_Mensaje y BP_Meta.</li>
+    <li><strong>Animación de la fauna:</strong> materiales que rotan cada articulación en la tarjeta gráfica, para mover cientos de animales sin perder fluidez.</li>
+  </ol>
+  <div class="galeria galeria--dos">
+    <figure><img src="img/ue_blueprint.jpg" alt="Editor de Blueprints de Unreal con la lógica de salto, Belly Dash y aterrizaje de BP_Pingo" loading="lazy"><figcaption>BP_Pingo: salto, Belly Dash, giro y aterrizaje.</figcaption></figure>
+    <figure><img src="img/ue_sequencer.jpg" alt="Editor de Unreal con el nivel y el Sequencer abierto con la secuencia del video" loading="lazy"><figcaption>El nivel y la secuencia del video en Sequencer.</figcaption></figure>
+  </div>
+  <div class="galeria galeria--dos">
+    <figure><img src="img/nivel_v1.jpg" alt="Primera versión del nivel en Unreal" loading="lazy"><figcaption>Primera versión del nivel.</figcaption></figure>
+    <figure><img src="img/juego.jpg" alt="Pingo jugable en la versión final del nivel" loading="lazy"><figcaption>Versión final en juego.</figcaption></figure>
+  </div>
+</section>
+
+<div class="marea" aria-hidden="true"></div>
+
+<section id="video" class="parada parada--oscura">
+  <div class="parada__cabecera"><span class="concha" aria-hidden="true">5</span><h2>Video demostrativo</h2></div>
+  <div class="video">
+    <video controls preload="metadata" poster="img/video_poster.jpg" width="1024" height="768">
+      <source src="video/pingo_demo.mp4" type="video/mp4">
+      Tu navegador no reproduce video. <a href="video/pingo_demo.mp4">Descarga el video en MP4</a>.
+    </video>
+  </div>
+  <p class="video__pie">Un minuto, 1024 × 768 px, MP4. Muestra al personaje, el entorno y las mecánicas: correr, recoger conchas, saltar, Belly Dash, giro, nado y llegada a la meta. <a href="video/pingo_demo.mp4" download>Descargar el MP4</a></p>
+</section>
+
+<section id="mecanicas" class="parada">
+  <div class="parada__cabecera"><span class="concha" aria-hidden="true">6</span><h2>Mecánicas y funcionalidades implementadas</h2></div>
+  <div class="tabla-envoltura">
+  <table class="controles">
+    <caption>Controles del prototipo</caption>
+    <thead><tr><th scope="col">Acción</th><th scope="col">Tecla</th><th scope="col">Qué hace</th></tr></thead>
+    <tbody>
+      <tr><td>Moverse</td><td><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> y ratón</td><td>Pingo corre por la isla; la cámara lo sigue en tercera persona.</td></tr>
+      <tr><td>Saltar</td><td><kbd>Espacio</kbd></td><td>Salta entre las rocas de la laguna y sobre la meseta, con animación propia de caída y aterrizaje.</td></tr>
+      <tr><td>Belly Dash</td><td><kbd>X</kbd></td><td>Se lanza sobre la panza a gran velocidad; en el aire alarga el salto y permite cruzar el canal.</td></tr>
+      <tr><td>Giro</td><td><kbd>Z</kbd></td><td>Gira sobre sí mismo, en tierra o en el agua.</td></tr>
+      <tr><td>Nadar</td><td>Automático al entrar al agua</td><td>Cambia a la animación de nado y se mueve libremente por el canal y el mar.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="columna">
+    <h3>Funcionalidades</h3>
+    <ul class="lista">
+      <li><strong>10 conchas coleccionables</strong> repartidas por el recorrido, con contador.</li>
+      <li><strong>5 carteles informativos</strong> que se activan al pasar y cuentan algo de la isla y su fauna.</li>
+      <li><strong>Estación de meta</strong> en lo alto del recorrido, con mensaje de llegada.</li>
+      <li><strong>Animaciones del personaje</strong> mezcladas según la velocidad, más montajes para saltar, deslizarse, girar y aterrizar.</li>
+      <li><strong>Agua jugable:</strong> volumen de agua para nadar en el canal y en el mar.</li>
+      <li><strong>Fauna viva:</strong> cerca de 430 animales con articulaciones; las aves vuelan en círculo, las tortugas marinas nadan y los cangrejos caminan de lado.</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="pie">
+  <p><strong>PINGO: ¡Una aventura de otro nivel!</strong> Prototipo de videojuego promocional de las Islas Galápagos para el Ministerio de Turismo del Ecuador.</p>
+  <p>Hecho con Claude, Blender y Unreal Engine 5. Página publicada con GitHub Pages.</p>
+</footer>
+
+<script>
+// contador de conchas: se enciende la concha de cada seccion al llegar a ella
+(function () {
+  var secciones = Array.prototype.slice.call(document.querySelectorAll('.parada'));
+  var enlaces = document.querySelectorAll('.ruta a');
+  var texto = document.getElementById('conchas');
+  var vistas = new Set();
+  if (!('IntersectionObserver' in window)) { texto.textContent = 'Conchas 6/6'; return; }
+  var obs = new IntersectionObserver(function (entradas) {
+    entradas.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      var i = secciones.indexOf(e.target);
+      vistas.add(i); e.target.classList.add('recogida');
+      texto.textContent = 'Conchas ' + vistas.size + '/6';
+      enlaces.forEach(function (a, k) { a.toggleAttribute('aria-current', k === i); });
+    });
+  }, { rootMargin: '-40% 0px -50% 0px' });
+  secciones.forEach(function (s) { obs.observe(s); });
+})();
+</script>
+</body>
+</html>
