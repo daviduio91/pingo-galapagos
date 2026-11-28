@@ -82,6 +82,10 @@ figcaption { font-size: .93rem; color: var(--texto-suave); margin-top: .5rem; }
 .galeria--dos { grid-template-columns: repeat(2, 1fr); }
 .galeria--tres { grid-template-columns: repeat(3, 1fr); }
 .fases { list-style: none; padding: 0; margin: 2rem 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+.especies { list-style: none; padding: 0; margin: 1.5rem 0 2rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+.especies img { border-radius: 12px; background: #CFCDC8; }
+.especies figcaption { font-weight: 700; color: var(--tinta); text-align: center; }
+@media (max-width: 860px) { .especies { grid-template-columns: repeat(2, 1fr); } }
 .tira { display: grid; gap: .5rem; margin: 1.5rem 0 2rem; background: #6b6f74; border-radius: 14px; overflow: hidden; }
 .tira img { border-radius: 0; }
 
